@@ -127,11 +127,18 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="lab_10_11.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="main2.cpp" />
+    <ClCompile Include="Paletka.cpp" />
+    <ClCompile Include="Pilka.cpp" />
+    <ClCompile Include="Stone.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="gamestate.h" />
+    <ClInclude Include="menu.h" />
     <ClInclude Include="Paletka.h" />
     <ClInclude Include="Pilka.h" />
     <ClInclude Include="Stone.h" />

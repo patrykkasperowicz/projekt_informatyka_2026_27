@@ -15,6 +15,8 @@ public:
 		setOutlineThickness(2.f);
 		aktualizujKolor();
 	}
+
+	int getHP() const { return m_punktyZycia; }
 	void trafienie() {
 		if (m_jestZniszczony == true) {
 			return;
