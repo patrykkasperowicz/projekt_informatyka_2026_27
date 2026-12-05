@@ -4,14 +4,17 @@
 #include "gamestate.h"
 #include <iostream>
 
-Game::Game(): m_window(sf::VideoMode({ 640, 480 }), "Arkanoid test"),
-	m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
-	m_pilka(320.f, 200.f, 4.f, 3.f, 8.f) {
-	m_window.setFramerateLimit(60);
+namespace {
 	const int ILOSC_KOLUMN = 6;
 	const int ILOSC_WIERSZY = 7;
 	const float ROZMIAR_BLOKU_Y = 25.f;
 	const float ROZMIAR_BLOKU_X = (640.f - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+}
+
+Game::Game():/* m_window(sf::VideoMode({ 640, 480 }), "Arkanoid test"),*/
+	m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
+	m_pilka(320.f, 200.f, 4.f, 3.f, 8.f){
+	//m_window.setFramerateLimit(60);
 	m_bloki.reserve(ILOSC_KOLUMN * ILOSC_WIERSZY);
 
 	for (int y = 0; y < ILOSC_WIERSZY; y++) {
@@ -24,22 +27,22 @@ Game::Game(): m_window(sf::VideoMode({ 640, 480 }), "Arkanoid test"),
 	}
 }
 
-void Game::run() {
-	while (m_window.isOpen()) {
-		sf::Time dt = m_deltaClock.restart();
-		processEvents();
-		update(dt);
-		render();
-	}
-}
-
-void Game::processEvents() {
-	while (const std::optional event = m_window.pollEvent()) {
-		if (event->is<sf::Event::Closed>()) {
-			m_window.close();
-		}
-	}
-}
+//void Game::run() {
+//	while (m_window.isOpen()) {
+//		sf::Time dt = m_deltaClock.restart();
+//		processEvents();
+//		update(dt);
+//		render();
+//	}
+//}
+//
+//void Game::processEvents() {
+//	while (const std::optional event = m_window.pollEvent()) {
+//		if (event->is<sf::Event::Closed>()) {
+//			m_window.close();
+//		}
+//	}
+//}
 
 void Game::update(sf::Time dt) {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
@@ -49,13 +52,13 @@ void Game::update(sf::Time dt) {
 		m_paletka.moveRight();
 	}
 
-	bool wcisniete = false;
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)) {
-		wcisniete = true;
-		GameState gamestate;
-		gamestate.capture(m_paletka, m_pilka, m_bloki);
-		gamestate.print();
-	}
+	//bool wcisniete = false;
+	//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P) && !wcisniete) {
+	//	GameState gamestate;
+	//	gamestate.capture(m_paletka, m_pilka, m_bloki);
+	//	gamestate.print();
+	//	wcisniete = true;
+	//}
 
 	m_paletka.clampToBounds(640.f);
 
@@ -90,16 +93,40 @@ void Game::update(sf::Time dt) {
 
 	if (m_pilka.getY() - m_pilka.getRadius() > 480.f) {
 		std::cout << "MISS! KONIEC GRY\n";
-		m_window.close();
+		m_koniecGry = true;
 	}
 }
 
-void Game::render() {
-	m_window.clear(sf::Color(20, 20, 30));
-	m_paletka.draw(m_window);
-	m_pilka.draw(m_window);
+void Game::render(sf::RenderTarget& target) {
+	sf::View view(sf::FloatRect({ 0.f, 0.f }, { 640.f, 480.f }));
+	target.setView(view);
+
+	m_paletka.draw(target);
+	m_pilka.draw(target);
 	for (const Stone& blok : m_bloki) {
-		blok.draw(m_window);
+		blok.draw(target);
 	}
-	m_window.display();
+	target.setView(target.getDefaultView());
+}
+
+bool Game::saveGame(const std::string& filename) {
+	GameState state;
+	state.capture(m_paletka, m_pilka, m_bloki);
+	return state.saveToFile(filename);
+}
+
+bool Game::loadGame(const std::string& filename) {
+	GameState state;
+	if (!state.loadFromFile(filename)) {
+		return false;
+	}
+	state.apply(m_paletka, m_pilka, m_bloki, sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y));
+	m_koniecGry = false;
+	return true;
+}
+
+void Game::printState() {
+	GameState state;
+	state.capture(m_paletka, m_pilka, m_bloki);
+	state.print();
 }
