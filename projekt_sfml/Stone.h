@@ -2,6 +2,11 @@
 #include <SFML/Graphics.hpp>
 #include <array>
 
+struct BlockData {
+	float x, y;
+	int hp;
+};
+
 class Stone : public sf::RectangleShape {
 private:
 	int m_punktyZycia;
@@ -17,6 +22,7 @@ public:
 	}
 
 	int getHP() const { return m_punktyZycia; }
+
 	void trafienie() {
 		if (m_jestZniszczony == true) {
 			return;

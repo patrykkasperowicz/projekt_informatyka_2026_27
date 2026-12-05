@@ -1,6 +1,8 @@
 #include <SFML/Graphics.hpp>
 #include <algorithm>
 #include "Game.h"
+#include "gamestate.h"
+#include <iostream>
 
 Game::Game(): m_window(sf::VideoMode({ 640, 480 }), "Arkanoid test"),
 	m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
@@ -46,6 +48,15 @@ void Game::update(sf::Time dt) {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
 		m_paletka.moveRight();
 	}
+
+	bool wcisniete = false;
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)) {
+		wcisniete = true;
+		GameState gamestate;
+		gamestate.capture(m_paletka, m_pilka, m_bloki);
+		gamestate.print();
+	}
+
 	m_paletka.clampToBounds(640.f);
 
 	m_pilka.move();

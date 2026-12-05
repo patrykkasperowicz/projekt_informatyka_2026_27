@@ -7,3 +7,4 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
 	sf::Color::Yellow,      // L = 2
 	sf::Color::Blue         // L = 3
 };
+
