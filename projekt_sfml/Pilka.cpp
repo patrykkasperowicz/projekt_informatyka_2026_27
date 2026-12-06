@@ -1,14 +1,15 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include "Pilka.h"
+#include "wymiary.h"
 
 Pilka::Pilka(float p_x, float p_y, float p_vx, float p_vy, float p_radius) {
-	if (p_x >= 0 && p_x <= 640) {
+	if (p_x >= 0 && p_x <= Plansza::SZEROKOSC) {
 		x = p_x;
 	}
 	else x = 100;
 
-	if (p_y >= 0 && p_y <= 480) {
+	if (p_y >= 0 && p_y <= Plansza::WYSOKOSC) {
 		y = p_y;
 	}
 	else y = 100;
@@ -36,12 +37,19 @@ void Pilka::bounceY() {
 }
 
 void Pilka::collideWalls(float width, float height) {
-	if (x - radius <= 0 || x + radius >= width) {
+	if (x - radius <= 0) {
+		x = radius;
+		bounceX();
+	}
+	else if(x + radius >= width){
+		x = width - radius;
 		bounceX();
 	}
 	if (y - radius <= 0) {
+		y = radius;
 		bounceY();
 	}
+	shape.setPosition({ x, y });
 }
 
 bool Pilka::collidePaddle(const Paletka& p) {
@@ -50,7 +58,7 @@ bool Pilka::collidePaddle(const Paletka& p) {
 	float p_szerokosc = p.getSzerokosc();
 	float p_wysokosc = p.getWysokosc();
 
-	if ((y + radius) >= (p_Y - p_wysokosc / 2) && x >= (p_X - p_szerokosc / 2) && x <= (p_X + p_szerokosc / 2)) {
+	if ((y + radius) >= (p_Y - p_wysokosc / 2) && (y - radius) < (p_Y - p_wysokosc / 2) && x >= (p_X - p_szerokosc / 2) && x <= (p_X + p_szerokosc / 2)) {
 		vy = -std::abs(vy);
 		y = (p_Y - p_wysokosc / 2) - radius;
 		shape.setPosition({ x, y });
@@ -59,6 +67,6 @@ bool Pilka::collidePaddle(const Paletka& p) {
 	return false;
 }
 
-void Pilka::draw(sf::RenderTarget& target) {
+void Pilka::draw(sf::RenderTarget& target) const{
 	target.draw(shape);
 }

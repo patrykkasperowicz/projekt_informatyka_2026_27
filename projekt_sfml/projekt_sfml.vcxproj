@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="menu.cpp" />
     <ClCompile Include="Paletka.cpp" />
     <ClCompile Include="Pilka.cpp" />
     <ClCompile Include="Stone.cpp" />
@@ -140,6 +141,7 @@
     <ClInclude Include="Paletka.h" />
     <ClInclude Include="Pilka.h" />
     <ClInclude Include="Stone.h" />
+    <ClInclude Include="wymiary.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,6 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
+
 class Paletka {
 private:
 	float x;
@@ -15,7 +16,7 @@ public:
 	void moveLeft();
 	void moveRight();
 	void clampToBounds(float width);
-	void draw(sf::RenderTarget& target);
+	void draw(sf::RenderTarget& target) const;
 	float getX() const { return x; }
 	float getY() const { return y; }
 	float getSzerokosc() const { return szerokosc; }

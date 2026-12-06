@@ -10,20 +10,20 @@
 
 class GameState {
 private:
-	sf::Vector2f paddlePosition; //– pozycja paletki.
-	sf::Vector2f ballPosition; //– pozycja pi³ki.
-	sf::Vector2f ballVelocity; //– wektor prêdkoœci pi³ki(niezbêdny, by po wczytaniu pi³ka lecia³a w tê sam¹ stronê).
+	sf::Vector2f paddlePosition;
+	sf::Vector2f ballPosition;
+	sf::Vector2f ballVelocity;
 	std::vector<BlockData> blocks;
 
 public:
-	void capture(Paletka& pa, Pilka& pi, const std::vector<Stone>& stone);
+	void capture(const Paletka& pa, const Pilka& pi, const std::vector<Stone>& stone);
 	void print();
 	bool saveToFile(const std::string& filename) const;
 	bool loadFromFile(const std::string& filename);
 	void apply(Paletka& p, Pilka& b, std::vector<Stone>& stones, sf::Vector2f blockSize) const;
 };
 
-inline void GameState::capture(Paletka& pa, Pilka& pi, const std::vector<Stone>& stone) {
+inline void GameState::capture(const Paletka& pa, const Pilka& pi, const std::vector<Stone>& stone) {
 	paddlePosition = { pa.getX(), pa.getY() };
 	ballPosition = { pi.getX(), pi.getY() };
 	ballVelocity = { pi.getVx(), pi.getVy() };

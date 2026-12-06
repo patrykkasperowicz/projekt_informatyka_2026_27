@@ -3,12 +3,6 @@
 #include "Game.h"
 #include "menu.h"
 
-//int main() {
-//	Game game;
-//	game.run();
-//	return 0;
-//}
-
 enum class AppState { Menu, Playing, Scores, Exiting };
 
 int main()
@@ -67,7 +61,7 @@ int main()
 				case AppState::Playing:
 					if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
 						currentState = AppState::Menu;
-					else if (keyPressed->scancode == sf::Keyboard::Scancode::F5)
+					else if (keyPressed->scancode == sf::Keyboard::Scancode::Z)
 					{
 						if (game.saveGame("zapis.txt"))
 							std::cout << "Gra zapisana!\n";

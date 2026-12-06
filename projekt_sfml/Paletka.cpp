@@ -1,23 +1,24 @@
 #include <SFML/Graphics.hpp>
 #include "Paletka.h"
+#include "wymiary.h"
 
 Paletka::Paletka(float s_x, float s_y, float s_szerokosc, float s_wysokosc, float s_predkosc) {
-	if (s_x >= 0 && s_x <= 640) {
+	if (s_x >= 0 && s_x <= Plansza::SZEROKOSC) {
 		x = s_x;
 	}
 	else x = 100;
 
-	if (s_y >= 0 && s_y <= 480) {
+	if (s_y >= 0 && s_y <= Plansza::WYSOKOSC) {
 		y = s_y;
 	}
 	else y = 100;
 
-	if (s_szerokosc > 0 && s_szerokosc <= 320) {
+	if (s_szerokosc > 0 && s_szerokosc <= Plansza::SZEROKOSC/2) {
 		szerokosc = s_szerokosc;
 	}
 	else szerokosc = 100;
 
-	if (s_wysokosc > 0 && s_wysokosc <= 240) {
+	if (s_wysokosc > 0 && s_wysokosc <= Plansza::WYSOKOSC/2) {
 		wysokosc = s_wysokosc;
 	}
 	else wysokosc = 50;
@@ -51,6 +52,6 @@ void Paletka::clampToBounds(float width) {
 	shape.setPosition({ x, y });
 }
 
-void Paletka::draw(sf::RenderTarget& target) {
+void Paletka::draw(sf::RenderTarget& target) const{
 	target.draw(shape);
 }
