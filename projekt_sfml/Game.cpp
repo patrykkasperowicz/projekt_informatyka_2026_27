@@ -28,6 +28,7 @@ Game::Game():
 }
 
 void Game::update(sf::Time dt) {
+	m_czasGry += dt;
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
 		m_paletka.moveLeft();
 	}
@@ -67,7 +68,13 @@ void Game::update(sf::Time dt) {
 		m_bloki.end()
 	);
 
-	if (m_pilka.getPosition().y - m_pilka.getRadius() > Plansza::WYSOKOSC) {
+	if (m_bloki.empty()) {
+		std::cout << "WSZYSTKIE BLOKI ZNISZCZONE! WYGRANA\n";
+		m_wygrana = true;
+		m_koniecGry = true;
+	}
+
+	else if (m_pilka.getPosition().y - m_pilka.getRadius() > Plansza::WYSOKOSC) {
 		std::cout << "MISS! KONIEC GRY\n";
 		m_koniecGry = true;
 	}
@@ -98,6 +105,8 @@ bool Game::loadGame(const std::string& filename) {
 	}
 	state.apply(m_paletka, m_pilka, m_bloki, sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y));
 	m_koniecGry = false;
+	m_wygrana = false;
+	m_czasGry = sf::Time::Zero;
 	return true;
 }
 

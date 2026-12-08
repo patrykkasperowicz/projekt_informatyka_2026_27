@@ -8,22 +8,22 @@
 
 class Game {
 private:
-	//sf::RenderWindow m_window;
-	//sf::Clock m_deltaClock;
 	Paletka m_paletka;
 	Pilka m_pilka;
 	std::vector<Stone> m_bloki;
 	bool m_koniecGry = false;
-
-	//void processEvents();
+	sf::Time m_czasGry = sf::Time::Zero;
+	bool m_wygrana = false;
 
 public:
 	Game();
 	void update(sf::Time dt);
 	void render(sf::RenderTarget& target);
 	bool isGameOver() const { return m_koniecGry; }
-	//void run();
 	bool saveGame(const std::string& filename);
 	bool loadGame(const std::string& filename);
 	void printState();
+	bool isWon() { return m_wygrana; }
+	float getCzasGry() { return m_czasGry.asSeconds(); }
+	int getPozostaleBloki() const { return static_cast<int>(m_bloki.size()); }
 };

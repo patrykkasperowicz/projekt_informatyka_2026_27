@@ -2,6 +2,8 @@
 #include <iostream>
 #include "Game.h"
 #include "menu.h"
+#include "wyniki.h"
+#include "ekranWynikow.h"
 
 enum class AppState { Menu, Playing, Scores, Exiting };
 
@@ -15,6 +17,14 @@ int main()
 	Game game;
 	AppState currentState = AppState::Menu;
 	sf::Clock deltaClock;
+
+	Wyniki wyniki;
+	if (wyniki.loadFromFile("wyniki.txt"))
+		std::cout << "Wczytano wyniki: " << wyniki.getLista().size() << "\n";
+	else {
+		std::cout << "Nie udalo sie wczytac wyniki.txt\n";
+	}
+	EkranWynikow ekranWynikow;
 
 	while (window.isOpen())
 	{
@@ -90,15 +100,25 @@ int main()
 		if (currentState == AppState::Playing)
 		{
 			game.update(dt);
-			if (game.isGameOver())
-				currentState = AppState::Menu;
+			if (game.isGameOver()) {
+				wyniki.dodaj({ game.isWon(), game.getPozostaleBloki(), game.getCzasGry() });
+				if (!wyniki.saveToFile("wyniki.txt")) {
+					std::cout << "Blad zapisu wynikow!\n";
+				}
+				currentState = AppState::Scores;
+			}
 		}
 
 		window.clear(sf::Color(20, 20, 30));
-		if (currentState == AppState::Menu)
+		if (currentState == AppState::Menu) {
 			menu.draw(window);
-		else if (currentState == AppState::Playing)
+		}
+		else if (currentState == AppState::Playing) {
 			game.render(window);
+		}
+		else if (currentState == AppState::Scores) {
+			ekranWynikow.draw(window, wyniki);
+		}
 		window.display();
 	}
 	return 0;
