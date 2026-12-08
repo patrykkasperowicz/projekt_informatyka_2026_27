@@ -24,9 +24,9 @@ public:
 };
 
 inline void GameState::capture(const Paletka& pa, const Pilka& pi, const std::vector<Stone>& stone) {
-	paddlePosition = { pa.getX(), pa.getY() };
-	ballPosition = { pi.getX(), pi.getY() };
-	ballVelocity = { pi.getVx(), pi.getVy() };
+	paddlePosition = pa.getPosition();
+	ballPosition = pi.getPosition();
+	ballVelocity = pi.getVelocity();
 
 	blocks.clear();
 	for (const Stone& blok : stone) {

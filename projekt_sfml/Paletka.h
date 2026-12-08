@@ -17,8 +17,7 @@ public:
 	void moveRight();
 	void clampToBounds(float width);
 	void draw(sf::RenderTarget& target) const;
-	float getX() const { return x; }
-	float getY() const { return y; }
+	sf::Vector2f getPosition() const { return { x, y }; }
 	float getSzerokosc() const { return szerokosc; }
 	float getWysokosc() const { return wysokosc; }
 	void setPosition(sf::Vector2f pos) {

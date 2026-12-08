@@ -19,10 +19,8 @@ public:
 	void collideWalls(float width, float height);
 	bool collidePaddle(const Paletka& p);
 	void draw(sf::RenderTarget& target) const;
-	float getX() const { return x; }
-	float getY() const { return y; }
-	float getVx() const { return vx; }
-	float getVy() const { return vy; }
+	sf::Vector2f getPosition() const { return { x,y }; }
+	sf::Vector2f getVelocity() const { return { vx,vy }; }
 	float getRadius() const { return radius; }
 	void reset(sf::Vector2f pos, sf::Vector2f vel) {
 		x = pos.x;

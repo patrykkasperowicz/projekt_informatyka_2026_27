@@ -53,8 +53,9 @@ void Pilka::collideWalls(float width, float height) {
 }
 
 bool Pilka::collidePaddle(const Paletka& p) {
-	float p_X = p.getX();
-	float p_Y = p.getY();
+	const sf::Vector2f pPos = p.getPosition();
+	float p_X = pPos.x;
+	float p_Y = pPos.y;
 	float p_szerokosc = p.getSzerokosc();
 	float p_wysokosc = p.getWysokosc();
 

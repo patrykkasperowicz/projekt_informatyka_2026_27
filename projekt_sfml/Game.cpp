@@ -48,8 +48,9 @@ void Game::update(sf::Time dt) {
 		if (!blok.isDestroyed()) {
 			sf::Vector2f bPos = blok.getPosition();
 			sf::Vector2f bSize = blok.getSize();
-			float px = m_pilka.getX();
-			float py = m_pilka.getY();
+			sf::Vector2f pPos = m_pilka.getPosition();
+			float px = pPos.x;
+			float py = pPos.y;
 			float r = m_pilka.getRadius();
 
 			if (px + r >= bPos.x && px - r <= bPos.x + bSize.x &&
@@ -66,7 +67,7 @@ void Game::update(sf::Time dt) {
 		m_bloki.end()
 	);
 
-	if (m_pilka.getY() - m_pilka.getRadius() > Plansza::WYSOKOSC) {
+	if (m_pilka.getPosition().y - m_pilka.getRadius() > Plansza::WYSOKOSC) {
 		std::cout << "MISS! KONIEC GRY\n";
 		m_koniecGry = true;
 	}
