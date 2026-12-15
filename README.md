@@ -10,31 +10,29 @@ dziedziczenia i zarządzania cyklem życia obiektów.
 
 ## Opis gry
 
-Sterujesz paletką u dołu planszy i odbijasz piłkę w stronę bloków. Na planszy
-jest 42 bloki (7 rzędów po 6). Kolor bloku oznacza jego wytrzymałość:
+Gra polega na sterowaniu paletką u dołu planszy i odbijasz piłkę w stronę bloków. Na planszy
+są 42 bloki (7 rzędów po 6). Kolor bloku oznacza jego hp:
 
 | Kolor     | Punkty życia | Rzędy        |
 |-----------|--------------|--------------|
-| Niebieski | 3            | górny rząd   |
+| Niebieski | 3            | rząd 1       |
 | Żółty     | 2            | rzędy 2–3    |
 | Czerwony  | 1            | rzędy 4–7    |
 
 Każde trafienie odejmuje jeden punkt życia, a blok, który ich nie ma, znika.
 
-- **Wygrana:** wszystkie bloki zostały zniszczone.
-- **Przegrana:** piłka spadła poniżej dolnej krawędzi planszy.
+- **Wygrana:** gdy wszystkie bloki zostały zniszczone.
+- **Przegrana:** gdy piłka spadła poza obszar gry.
 
 ## Funkcje
 
 - menu główne: *Nowa gra*, *Wczytaj gre*, *Ostatnie wyniki*, *Wyjscie*,
 - zapis stanu gry (paletka, piłka, bloki) do pliku tekstowego i wczytanie go z menu,
-- ekran ostatnich wyników: pięć ostatnich gier (wygrana lub przegrana,
-  liczba pozostałych bloków, czas gry), pamiętane między uruchomieniami,
-- komunikaty diagnostyczne w konsoli.
+- ekran ostatnich wyników: pięć ostatnich gier (wygrana lub przegrana, liczba pozostałych bloków, czas gry),
 
 ## Sterowanie
 
-| Gdzie              | Klawisz           | Działanie                              |
+| Tryb               | Klawisz           | Działanie                              |
 |--------------------|-------------------|----------------------------------------|
 | Menu               | ↑ / ↓             | zmiana zaznaczonej opcji               |
 | Menu               | Enter             | zatwierdzenie opcji                    |
@@ -55,33 +53,6 @@ Po zakończeniu gry program od razu pokazuje ekran *Ostatnie wyniki*.
 | `WSZYSTKIE BLOKI ZNISZCZONE! WYGRANA`   | zniszczono ostatni blok                 |
 | `Gra zapisana!`                          | udany zapis klawiszem Z                 |
 | `Nie udalo sie wczytac zapis.txt`        | brak pliku zapisu lub plik uszkodzony   |
-
-## Wymagania i uruchomienie
-
-**Wymagania**
-
-- Windows, Visual Studio **[UZUPEŁNIJ: wersja]**, platforma x64,
-- SFML **[UZUPEŁNIJ: dokładna wersja 3.x]**, linkowanie statyczne,
-- czcionka `arial.ttf` w katalogu roboczym programu **[UZUPEŁNIJ: czy plik jest w repozytorium, czy trzeba go skopiować z `C:\Windows\Fonts`]**.
-
-**Kroki**
-
-1. Sklonuj repozytorium:
-   ```
-   git clone https://github.com/patrykkasperowicz/projekt_informatyka_2026_27.git
-   ```
-2. Otwórz `projekt_sfml.sln` w Visual Studio.
-3. Skonfiguruj SFML **[UZUPEŁNIJ: jak biblioteka jest podpięta w projekcie, np. zmienna środowiskowa albo ścieżka względna]**. Ustawienia, które muszą się zgadzać:
-   - C/C++ → Preprocessor → `SFML_STATIC`,
-   - C/C++ → General → Additional Include Directories → folder `include` biblioteki SFML,
-   - Linker → General → Additional Library Directories → folder `lib` biblioteki SFML,
-   - Linker → Input → Additional Dependencies (Release):
-     `sfml-graphics-s.lib; sfml-window-s.lib; sfml-system-s.lib; freetype.lib; harfbuzz.lib; opengl32.lib; winmm.lib; gdi32.lib`
-     (w konfiguracji Debug nazwy bibliotek SFML mają przyrostek `-s-d`) **[UZUPEŁNIJ: sprawdź zgodność z ustawieniami projektu]**.
-4. Wybierz konfigurację **x64**, zbuduj projekt (Ctrl+Shift+B) i uruchom (F5).
-
-Pliki `zapis.txt` i `wyniki.txt` powstają w katalogu roboczym programu
-(przy uruchamianiu z Visual Studio jest to folder z plikiem `.vcxproj`).
 
 ## Struktura repozytorium
 
@@ -112,15 +83,14 @@ projekt_informatyka_2026_27/
 - [Decyzje projektowe](dokumentacja/decyzje-projektowe.md) – uzasadnienia, ograniczenia, rozszerzanie,
 - [Testy](dokumentacja/testy.md) – opis testów i sposób ich uruchamiania.
 
-## Znane ograniczenia
+## Ograniczenia
 
 - Odbicie od bloku następuje zawsze w osi pionowej, także przy uderzeniu z boku.
-- Ruch jest liczony na klatkę (limit 60 FPS), więc na wolnym komputerze gra zwolni.
 - Czas gry po wczytaniu zapisu liczy się od zera.
 - Wynik zapisuje się tylko po zakończeniu gry – wyjście klawiszem Esc go nie zapisuje.
 
 Pełna lista i uzasadnienia: [decyzje projektowe](dokumentacja/decyzje-projektowe.md).
 
-## Autor i licencja
+## Autor
 
 Patryk Kasperowicz, Laboratorium informatyki 2026/27.
