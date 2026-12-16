@@ -80,16 +80,13 @@ projekt_informatyka_2026_27/
 
 - [Architektura](dokumentacja/architektura.md) – klasy, diagramy, przepływ danych,
 - [Formaty plików](dokumentacja/pliki.md) – `zapis.txt` i `wyniki.txt`,
-- [Decyzje projektowe](dokumentacja/decyzje-projektowe.md) – uzasadnienia, ograniczenia, rozszerzanie,
-- [Testy](dokumentacja/testy.md) – opis testów i sposób ich uruchamiania.
+- [Zrzuty ekranu](dokumenty/zrzuty-ekranu.md) – menu, rozgrywka, komunikaty w konsoli, zapis i wyniki.
 
 ## Ograniczenia
 
 - Odbicie od bloku następuje zawsze w osi pionowej, także przy uderzeniu z boku.
 - Czas gry po wczytaniu zapisu liczy się od zera.
 - Wynik zapisuje się tylko po zakończeniu gry – wyjście klawiszem Esc go nie zapisuje.
-
-Pełna lista i uzasadnienia: [decyzje projektowe](dokumentacja/decyzje-projektowe.md).
 
 ## Autor
 

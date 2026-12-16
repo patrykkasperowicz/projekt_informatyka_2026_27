@@ -22,7 +22,7 @@ int main()
 	if (wyniki.loadFromFile("wyniki.txt"))
 		std::cout << "Wczytano wyniki: " << wyniki.getLista().size() << "\n";
 	else {
-		std::cout << "Nie udalo sie wczytac wyniki.txt\n";
+		std::cout << "Nie udalo sie wczytac wyniki.txt (lub pierwsze uruchomienie)\n";
 	}
 	EkranWynikow ekranWynikow;
 

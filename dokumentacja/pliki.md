@@ -1,9 +1,5 @@
 # Formaty plików
 
-Program tworzy dwa pliki tekstowe. Oba powstają w **katalogu roboczym**
-programu (przy uruchamianiu z Visual Studio jest to folder z plikiem
-`.vcxproj`) i można je otworzyć w dowolnym edytorze.
-
 ## zapis.txt – zapis stanu gry
 
 Tworzony klawiszem **Z** podczas gry, wczytywany opcją *Wczytaj gre* w menu.
@@ -35,19 +31,9 @@ BLOCKS_COUNT 42
 | Linia | Pola |
 |---|---|
 | `PADDLE` | współrzędne środka paletki |
-| `BALL` | współrzędne środka piłki oraz składowe prędkości (piksele na klatkę) |
+| `BALL` | współrzędne środka piłki oraz składowe prędkości |
 | `BLOCKS_COUNT` | liczba bloków, które zostały na planszy |
 | kolejne linie | lewy górny róg bloku (x, y) i jego punkty życia |
-
-### Zasady
-
-- Zapisywane są tylko bloki, które nadal istnieją. Zniszczone znikają z wektora
-  wcześniej.
-- Rozmiar bloku nie jest zapisywany. Przy wczytaniu program bierze go ze stałych
-  w `Game.cpp`.
-- Liczby są zapisywane w domyślnym formacie strumienia (sześć cyfr znaczących),
-  więc współrzędne ułamkowe mogą być lekko zaokrąglone.
-- Czas gry nie jest zapisywany, więc po wczytaniu liczy się od zera.
 
 ### Walidacja przy odczycie
 
@@ -90,12 +76,7 @@ RESULTS_COUNT 3
 | `pozostale_bloki` | liczba bloków, które zostały na planszy w chwili końca gry |
 | `czas_w_sekundach` | czas rozgrywki liczony z `dt`, w sekundach |
 
-### Zasady
-
 - Program pamięta **pięć ostatnich** gier. Szósty wynik usuwa najstarszy.
 - W pliku najnowszy wynik jest na końcu, a ekran *Ostatnie wyniki* pokazuje
   najnowszy na górze.
-- Walidacja przy odczycie działa tak samo jak dla `zapis.txt`: nieprawidłowa
-  etykieta, ujemna liczba wyników albo niepełna linia oznacza odrzucenie pliku,
-  a lista wyników w programie pozostaje pusta.
 - Wyjście z gry klawiszem Esc nie zapisuje wyniku.

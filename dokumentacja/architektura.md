@@ -1,8 +1,6 @@
 # Architektura
 
-Dokument opisuje, z jakich klas składa się gra, za co każda odpowiada i jak
-współpracują. Diagramy są zapisane w Mermaid, więc GitHub wyświetla je
-bezpośrednio w przeglądarce.
+Opis klas z jakich składa się gra i zależności między nimi.
 
 ## 1. Przegląd
 
@@ -10,7 +8,7 @@ Program ma trzy warstwy:
 
 - **dane i reguły gry:** `Paletka`, `Pilka`, `Stone` oraz `Game`, która je
   posiada i prowadzi rozgrywkę,
-- **trwałość:** `GameState` (zapis i odczyt stanu gry) oraz `Wyniki` (lista
+- **zapis stanu:** `GameState` (zapis i odczyt stanu gry) oraz `Wyniki` (lista
   ostatnich wyników),
 - **prezentacja i sterowanie:** `Menu`, `EkranWynikow` i `main`, który
   zarządza oknem, zdarzeniami i stanem aplikacji.
@@ -42,15 +40,12 @@ projekt_sfml/
 | `Pilka` | ruch piłki, odbicia od ścian i od paletki | `move`, `bounceX`, `bounceY`, `collideWalls`, `collidePaddle`, `getPosition`, `getVelocity`, `reset` |
 | `Stone` | pojedynczy blok: punkty życia, kolor, zniszczenie; dziedziczy po `sf::RectangleShape` | `trafienie`, `aktualizujKolor`, `isDestroyed`, `getHP`, `draw` |
 | `Game` | reguły rozgrywki: ruch, kolizje piłki z blokami, warunki końca, czas gry, zapis i odczyt | `update`, `render`, `isGameOver`, `isWon`, `getPozostaleBloki`, `getCzasGry`, `saveGame`, `loadGame` |
-| `GameState` | migawka stanu gry (same dane, bez reguł), zapis do pliku i odczyt, odtworzenie obiektów gry | `capture`, `saveToFile`, `loadFromFile`, `apply` |
+| `GameState` | zapis do pliku i odczyt, odtworzenie obiektów gry | `capture`, `saveToFile`, `loadFromFile`, `apply` |
 | `Menu` | wyświetlanie i nawigacja menu głównego | `przesunG`, `przesunD`, `getSelectedItem`, `draw` |
 | `Wyniki` | lista ostatnich wyników (maksymalnie 5), zapis i odczyt `wyniki.txt`; nie zależy od SFML | `dodaj`, `getLista`, `saveToFile`, `loadFromFile` |
 | `EkranWynikow` | rysowanie ekranu wyników | `draw` |
 | `main.cpp` | okno, zegar, pętla główna, obsługa zdarzeń, maszyna stanów `AppState` | – |
-| `wymiary.h` | stałe wymiarów logicznej planszy (`Plansza::SZEROKOSC`, `Plansza::WYSOKOSC`) | – |
-
-Struktury pomocnicze: `BlockData` (`Stone.h`: pozycja i HP bloku) oraz
-`WynikGry` (`Wyniki.h`: wygrana, pozostałe bloki, czas).
+| `wymiary.h` | stałe wymiarów planszy (`Plansza::SZEROKOSC`, `Plansza::WYSOKOSC`) | – |
 
 ## 4. Diagram klas
 
@@ -180,8 +175,7 @@ classDiagram
     EkranWynikow ..> Wyniki : rysuje
 ```
 
-`Game` jest właścicielem paletki, piłki i bloków (kompozycja: obiekty powstają i
-znikają razem z grą). `GameState` tylko odczytuje stan obiektów i zapisuje go
+`Game` jest właścicielem paletki, piłki i bloków. `GameState` tylko odczytuje stan obiektów i zapisuje go
 z powrotem, nie przechowuje żadnych wskaźników do nich.
 
 ## 5. Maszyna stanów aplikacji
@@ -203,11 +197,11 @@ stateDiagram-v2
 | Stan | Obsługiwane klawisze | Logika | Rysowanie |
 |---|---|---|---|
 | `Menu` | ↑, ↓, Enter | brak | `menu.draw(window)` |
-| `Playing` | Esc, Z, P (oraz A, D, ←, → odczytywane w `Game::update`) | `game.update(dt)` | `game.render(window)` |
+| `Playing` | Esc, Z, P, A, D, ←, → | `game.update(dt)` | `game.render(window)` |
 | `Scores` | Esc | brak | `ekranWynikow.draw(window, wyniki)` |
 | `Exiting` | – | zamknięcie okna | – |
 
-Klawisze jednorazowe (menu, Z, P, Esc) obsługiwane są jako zdarzenia
+Klawisze jednorazowe (klawisze menu, Z, P, Esc) obsługiwane są jako zdarzenia
 `KeyPressed` w pętli zdarzeń. Powtarzanie klawisza jest wyłączone
 (`setKeyRepeatEnabled(false)`), więc jedno naciśnięcie wywołuje jedną akcję.
 Ruch paletki wymaga ciągłego odczytu, dlatego `Game::update` pyta o stan
@@ -232,10 +226,6 @@ flowchart TD
     J --> A
 ```
 
-Limit `setFramerateLimit(60)` sprawia, że jedna iteracja trwa około 16,7 ms.
-`dt` służy do liczenia czasu gry. Ruch obiektów jest liczony w pikselach
-na klatkę.
-
 ## 7. Jedna klatka gry (`Game::update`)
 
 1. Do czasu gry dodawane jest `dt`.
@@ -248,51 +238,17 @@ na klatkę.
 5. Pętla po blokach znajduje pierwszy blok, który nachodzi na piłkę. Taki blok
    dostaje `trafienie()`, piłka odbija się w osi Y, a pętla się przerywa
    (najwyżej jedno trafienie na klatkę).
-6. Zniszczone bloki są usuwane z wektora (`erase` z `remove_if`).
+6. Zniszczone bloki są usuwane z wektora (`erase`).
 7. Sprawdzenie końca gry: brak bloków oznacza wygraną, piłka poniżej dolnej
    krawędzi oznacza przegraną. W obu przypadkach ustawiana jest flaga
    `m_koniecGry`, którą odczytuje `main`.
 
-## 8. Zapis i wczytanie gry
 
-```mermaid
-sequenceDiagram
-    participant M as main
-    participant G as Game
-    participant S as GameState
-    participant F as zapis.txt
+## 8. Współrzędne i skalowanie
 
-    M->>G: saveGame zapis.txt (klawisz Z)
-    G->>S: capture paletka, pilka, bloki
-    G->>S: saveToFile zapis.txt
-    S->>F: PADDLE, BALL, BLOCKS_COUNT, bloki
-
-    Note over M,F: Wczytanie z menu
-    M->>G: loadGame zapis.txt
-    G->>S: loadFromFile zapis.txt
-    S->>F: odczyt i sprawdzenie formatu
-    G->>S: apply paletka, pilka, bloki, rozmiar bloku
-```
-
-`loadFromFile` najpierw wczytuje całość do zmiennych tymczasowych. Dane
-w obiekcie są nadpisywane dopiero po udanym odczycie, więc uszkodzony plik
-nie psuje bieżącego stanu. Format pliku opisuje [pliki.md](pliki.md).
-
-## 9. Współrzędne i skalowanie
-
-Cała logika gry działa na logicznej planszy 640 × 480
+Cała logika gry działa na planszy 640 × 480
 (`Plansza::SZEROKOSC`, `Plansza::WYSOKOSC`). Okno ma 800 × 600, a metoda
 `Game::render` ustawia widok (`sf::View`) o rozmiarze planszy, więc SFML sam
 skaluje obraz na całe okno. Proporcje obu rozmiarów są takie same (4:3), więc
 obraz nie jest zniekształcony. Po narysowaniu gry przywracany jest domyślny
 widok, na którym rysuje się menu.
-
-## 10. Kto o kim wie
-
-- `Game` nie zna `Menu`, `Wyniki`, `EkranWynikow` ani okna. Udostępnia
-  gettery, z których `main` składa wynik gry.
-- `Wyniki` nie zna SFML i nie zna `Game`.
-- `EkranWynikow` tylko rysuje to, co dostanie.
-- `GameState` zawiera same dane i operacje na plikach. Nie rysuje i nie
-  liczy kolizji.
-- Jedyne klasy, które łączy `main`, to `Menu`, `Game`, `Wyniki` i `EkranWynikow`.
