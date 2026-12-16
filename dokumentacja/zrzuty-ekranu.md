@@ -53,11 +53,6 @@ Klawisz Z zapisuje stan gry i wypisuje w konsoli `Gra zapisana!`.
 
 Zawartość pliku `zapis.txt` (format opisuje [pliki.md](pliki.md)).
 
-![Wczytana gra](zrzuty_ekranu/wczytanie.png)
-
-Gra wznowiona z menu opcją *Wczytaj gre*: paletka, piłka i bloki są w tych
-samych miejscach, w których zapisano grę.
-
 ## Ostatnie wyniki
 
 ![Ekran ostatnich wyników](zrzuty_ekranu/wyniki.png)
