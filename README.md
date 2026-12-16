@@ -1,16 +1,12 @@
 # Arkanoid (C++ / SFML 3)
 
 Gra zręcznościowa typu Arkanoid napisana obiektowo w C++ z biblioteką SFML 3.
-Projekt powstał na laboratorium z informatyki w roku akademickim 2026/27
-(Etap I – projekt w C++). Gra jest tu środowiskiem do nauki projektowania
-obiektowego: podziału na klasy o jasnych odpowiedzialnościach, hermetyzacji,
-dziedziczenia i zarządzania cyklem życia obiektów.
 
 ![Rozgrywka](dokumentacja/zrzuty_ekranu/gra.png)
 
 ## Opis gry
 
-Gra polega na sterowaniu paletką u dołu planszy i odbijasz piłkę w stronę bloków. Na planszy
+Gra polega na sterowaniu paletką u dołu planszy i odbijaniu piłki w stronę bloków. Na planszy
 są 42 bloki (7 rzędów po 6). Kolor bloku oznacza jego hp:
 
 | Kolor     | Punkty życia | Rzędy        |
@@ -80,7 +76,7 @@ projekt_informatyka_2026_27/
 
 - [Architektura](dokumentacja/architektura.md) – klasy, diagramy, przepływ danych,
 - [Formaty plików](dokumentacja/pliki.md) – `zapis.txt` i `wyniki.txt`,
-- [Zrzuty ekranu](dokumenty/zrzuty-ekranu.md) – menu, rozgrywka, komunikaty w konsoli, zapis i wyniki.
+- [Zrzuty ekranu](dokumentacja/zrzuty-ekranu.md) – menu, rozgrywka, komunikaty w konsoli, zapis i wyniki.
 
 ## Ograniczenia
 
