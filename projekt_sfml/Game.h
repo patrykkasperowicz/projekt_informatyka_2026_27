@@ -23,7 +23,7 @@ public:
 	bool saveGame(const std::string& filename);
 	bool loadGame(const std::string& filename);
 	void printState();
-	bool isWon() { return m_wygrana; }
-	float getCzasGry() { return m_czasGry.asSeconds(); }
+	bool isWon() const { return m_wygrana; }
+	float getCzasGry() const { return m_czasGry.asSeconds(); }
 	int getPozostaleBloki() const { return static_cast<int>(m_bloki.size()); }
 };

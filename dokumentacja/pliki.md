@@ -55,14 +55,14 @@ przegranej). Wczytywany przy starcie programu.
 ### Format
 
 ```
-RESULTS_COUNT [liczba_wynikow]
+LICZBA_WYNIKOW [liczba_wynikow]
 [wygrana] [pozostale_bloki] [czas_w_sekundach]     <- jedna linia na każdą grę
 ```
 
 ### Przykład
 
 ```
-RESULTS_COUNT 3
+LICZBA_WYNIKOW 3
 0 12 53.4167
 1 0 140.2
 0 30 8.15
